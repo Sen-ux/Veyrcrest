@@ -101,7 +101,7 @@ async function parallax(canvas, base, first) {
   const highRes = maxTex >= 3840 && Math.max(canvas.clientWidth, innerWidth) * (devicePixelRatio || 1) >= 1500;
   const need = async m => {
     if (tex[m]) return tex[m];
-    const stem = m === "dusk" ? "academy-dusk-aligned" : `academy-${m}`;
+    const stem = m === "dusk" ? "academy-dusk-perspective" : m === "night" ? "academy-night-perspective" : `academy-${m}`;
     const standard = `${base}${stem}.webp`;
     const src = highRes ? await image(`${base}${stem}-4k.webp`).catch(() => image(standard)) : await image(standard);
     return (tex[m] = texture(gl, src));
