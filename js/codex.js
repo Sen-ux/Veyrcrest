@@ -38,7 +38,7 @@ function home() {
   const light = store.get("vc-light") || "day";
   main.innerHTML = `
 <section class="hero" data-light="${light}">
-  <div class="hero-art"><img src="${A.scene("academy-" + light)}" alt="Veyrcrest Academy, white towers and bridges above a valley of waterfalls" fetchpriority="high"><canvas id="pano" aria-hidden="true"></canvas></div>
+  <div class="hero-art"><img src="${A.scene("academy-" + light)}" srcset="${A.scene("academy-" + light)} 1920w, ${A.scene("academy-" + light + "-4k")} 3840w" sizes="100vw" alt="Veyrcrest Academy, white towers and bridges above a valley of waterfalls" fetchpriority="high"><canvas id="pano" aria-hidden="true"></canvas></div>
   <div class="leaves" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="--x:${(i * 37) % 100};--d:${11 + (i * 7) % 9}s;--w:${-(i * 2.3).toFixed(1)}s;--s:${.7 + (i % 4) * .25}"></i>`).join("")}</div>
   <div class="hero-t"><h1><span>Veyrcrest</span><span>Academy</span></h1><p>A world of blades, sorcery and endless discovery.</p>
     <div class="row"><a class="btn solid" href="#atlas">Explore the world</a><a class="btn" href="#cast">Meet the cast</a><a class="btn" href="#academy">Admissions</a>${D.storyUrl ? `<a class="btn" href="${E(D.storyUrl)}">Enter the story</a>` : ""}</div></div>
@@ -51,7 +51,7 @@ ${sec("Faces of Aevoria", `<div class="figs">${["seraphine", "sahri", "valeria",
 <section class="brink">${img(A.scene("abyss"), "", "brink-art")}<div class="wrap"><h2>Not every page here is safe to read</h2><p>Four Apostles and seven Knights work in secret to wake a sleeping god. Most days, you would never know.</p><a class="btn" href="#abyss">Open the sealed archive</a></div></section>`;
   let P = null; const cv = $("#pano");
   if (GL.parallax) GL.parallax(cv, "assets/scenes/", light).then(p => { P = p; if (p && $(".hero")?.dataset.light !== light) p.mode($(".hero").dataset.light); });
-  $$(".hours button").forEach(b => b.onclick = () => { const m = b.dataset.light; store.set("vc-light", m); $(".hero").dataset.light = m; $$(".hours button").forEach(x => x.setAttribute("aria-pressed", x === b)); if (P) P.mode(m); else $(".hero-art img").src = A.scene("academy-" + m); });
+  $$(".hours button").forEach(b => b.onclick = () => { const m = b.dataset.light; store.set("vc-light", m); $(".hero").dataset.light = m; $$(".hours button").forEach(x => x.setAttribute("aria-pressed", x === b)); const fallback = $(".hero-art img"); if (fallback) { fallback.srcset = `${A.scene("academy-" + m)} 1920w, ${A.scene("academy-" + m + "-4k")} 3840w`; fallback.src = A.scene("academy-" + m); } if (P) P.mode(m); });
   const brink = $(".brink"), f = () => { const r = brink.getBoundingClientRect(); setHaze(.62 * ss(innerHeight * 1.02, innerHeight * .15, r.top)); };
   addEventListener("scroll", f, { passive: true }); onLeave(() => removeEventListener("scroll", f)); f();
 }

@@ -81,7 +81,13 @@ function haze(canvas) {
 }
 
 /* -------------------------------------------------------------- parallax */
-const PARA = `precision mediump float;varying vec2 v;uniform sampler2D A,B,D;uniform float m;uniform vec2 o,s;uniform float z,t,nt;${NOISE}
+const PARA = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+varying vec2 v;uniform sampler2D A,B,D;uniform float m;uniform vec2 o,s;uniform float z,t,nt;${NOISE}
 void main(){vec2 u=vec2(v.x,1.-v.y);u=(u-.5)*s+vec2(.5)+o*0.;float d=texture2D(D,u).r;vec2 k=u;
  for(int i=0;i<6;i++){d=texture2D(D,k).r;k=u+o*(d-.35)-(u-vec2(.62,.45))*z*d;}
  vec3 a=texture2D(A,k).rgb,b=texture2D(B,k).rgb;vec3 c=mix(a,b,m);
@@ -91,13 +97,23 @@ async function parallax(canvas, base, first) {
   const gl = canvas.getContext("webgl", { alpha: false, antialias: false }); if (!gl) return null;
   const P = program(gl, VS2, PARA); if (!P) return null; quad(gl);
   const modes = ["day", "dusk", "night"], tex = {};
-  const need = async m => tex[m] || (tex[m] = texture(gl, await image(`${base}academy-${m}.webp`)));
+  const maxTex = gl.getParameter(gl.MAX_TEXTURE_SIZE), maxBuffer = gl.getParameter(gl.MAX_RENDERBUFFER_SIZE), maxView = gl.getParameter(gl.MAX_VIEWPORT_DIMS);
+  const highRes = maxTex >= 3840 && Math.max(canvas.clientWidth, innerWidth) * (devicePixelRatio || 1) >= 1500;
+  const need = async m => {
+    if (tex[m]) return tex[m];
+    const standard = `${base}academy-${m}.webp`;
+    const src = highRes ? await image(`${base}academy-${m}-4k.webp`).catch(() => image(standard)) : await image(standard);
+    return (tex[m] = texture(gl, src));
+  };
   let D; try { [D] = await Promise.all([image(`${base}academy-depth.webp`).then(i => texture(gl, i)), need(first)]); } catch { return null; }
   if (!canvas.isConnected) return null;
   let from = first, to = first, mix = 1, ox = 0, oy = 0, tx = 0, ty = 0, sc = 0, drawn = "", stop = null, seen = true;
   const l = gl.getAttribLocation(P.p, "p"); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0); gl.useProgram(P.p);
   const draw = t => {
-    const w = canvas.clientWidth, h = canvas.clientHeight, r = Math.min(devicePixelRatio || 1, 1.5), W = Math.round(w * r), H = Math.round(h * r); if (!W) return;
+    const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
+    // Match physical display pixels while limiting the panorama to a 4K pixel budget.
+    const r = Math.min(devicePixelRatio || 1, 2.5, 3840 / w, 2160 / h, maxBuffer / w, maxBuffer / h, maxView[0] / w, maxView[1] / h);
+    const W = Math.max(1, Math.round(w * r)), H = Math.max(1, Math.round(h * r));
     if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; } gl.viewport(0, 0, W, H);
     const asp = w / h, ia = 16 / 9, s = asp > ia ? [1, ia / asp] : [asp / ia, 1];
     [[tex[from], "A"], [tex[to], "B"], [D, "D"]].forEach(([x, n], i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, x); gl.uniform1i(P.u[n], i); });
