@@ -1,6 +1,6 @@
 /* Veyrcrest codex: public canon only. This file is the single source of truth for every page. */
 window.VEYRCREST = {
-  storyUrl: "",
+  storyUrl: "https://ooc.ai/s/6b2aee8933f4ec59cd2c4815",
   groups: [
     {"id":"students","title":"Students"},
     {"id":"faculty","title":"Faculty and Headmaster"},
