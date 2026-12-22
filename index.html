@@ -1,3 +1,40 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#151b26"><meta name="description" content="Discover Aevoria, the world of Veyrcrest Academy. An illustrated codex of nations, magic, history and characters."><title>Veyrcrest Academy | The Aevorian Codex</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="immersive.css"><script defer src="data.js"></script><script defer src="app.js"></script><script defer src="immersive.js"></script></head>
-<body><a class="skip" href="#main">Skip to content</a><header class="masthead"><a class="brand" href="#home" aria-label="Veyrcrest home"><span class="crest" aria-hidden="true">✦</span><span>VEYRCREST<small>ACADEMY · THE CODEX</small></span></a><button id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#academy">Academy</a><a href="#atlas">World atlas</a><a href="#lore">Lore</a><a href="#cast">Cast</a><a href="#zeniths">Zeniths</a><a href="#factions">Factions</a><a href="#relationships">Bonds</a></nav></header><div id="chapter-progress" aria-hidden="true"></div><main id="main" tabindex="-1"></main><footer><span>✧</span><div>VEYRCREST ACADEMY</div><p>Aevoria · An independent fantasy story companion</p><a href="#home">Return to the archives ↑</a><button id="replay-intro" class="footer-replay">Replay entrance</button></footer><noscript>This interactive codex requires JavaScript to display the atlas and character records.</noscript></body></html>
+<html lang="en" data-climate="roof">
+<head>
+<meta charset="utf-8">
+<title>Veyrcrest Academy</title>
+<meta name="claude:search" content="An illustrated fantasy codex for Veyrcrest Academy and the world of Aevoria. Explore a 3D relief map, turn the pages of an academy prospectus, and scroll through 39 characters region by region until dark haze creeps in around the Abyssal Order. A lore wiki and story companion with character dossiers, power ranks, weapons and a relationship web.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An illustrated codex of Aevoria: the neutral academy of Veyrcrest, its nations, powers, gods and people.">
+<meta name="theme-color" content="#141c33">
+<link rel="icon" href="assets/crests/academy.webp" type="image/webp">
+<link rel="preload" href="assets/fonts/texturina.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/alegreya.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/codex.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="sky" aria-hidden="true"></div>
+<header class="mast">
+  <a class="brand" href="#home" aria-label="Veyrcrest Academy, home"><img src="assets/crests/academy.webp" alt="" width="44" height="44"><span>Veyrcrest</span></a>
+  <nav id="nav" aria-label="Main"></nav>
+  <div class="tools">
+    <button id="find" type="button" aria-label="Search the codex"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+  <i id="progress" aria-hidden="true"></i>
+</header>
+<main id="main" tabindex="-1">
+  <noscript><p class="plain">The Veyrcrest codex needs JavaScript to draw its map and character records.</p></noscript>
+</main>
+<footer class="foot">
+  <img src="assets/crests/academy.webp" alt="" width="72" height="72" loading="lazy">
+  <p>Veyrcrest Academy, an open fantasy sandbox. No chosen one, no fixed campaign.</p>
+  <div class="foot-row"><button type="button" id="replay">Replay the entrance</button><button type="button" id="motion" aria-pressed="false">Still mode</button><a href="#home">Back to the gates</a><span id="storylink"></span></div>
+</footer>
+<canvas id="haze" aria-hidden="true"></canvas>
+<script src="js/data.js"></script>
+<script src="js/gl.js"></script>
+<script src="js/codex.js"></script>
+</body>
+</html>
