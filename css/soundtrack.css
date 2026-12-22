@@ -1,0 +1,24 @@
+/* One contextual soundtrack; a waveform is the only control. */
+.vc-sound,.tools .vc-sound{display:inline-grid;place-items:center;width:62px;min-width:62px;height:44px;min-height:44px;padding:6px 8px;border:1px solid #d4b47770;border-radius:3px;background:linear-gradient(145deg,#192338eb,#111827e8);color:#ead1a0;cursor:pointer;transition:color .2s,border-color .2s,background .2s;flex-shrink:0;box-shadow:0 2px 12px #0003}
+.vc-sound:hover,.vc-sound:focus-visible{border-color:#f0d7a1;background:#313143;color:#fff0ca}
+.vc-sound:focus-visible{outline:2px solid #f5d18d;outline-offset:3px}
+.vc-sound .vc-wave,.tools .vc-sound .vc-wave{display:block;width:44px;height:25px;margin:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;overflow:visible}
+.vc-wave-bar{transform-box:fill-box;transform-origin:center;transform:scaleY(.74)}
+.vc-sound[data-state="playing"] .vc-wave-bar{animation:vc-wave-drift 1.08s ease-in-out infinite alternate;animation-delay:calc(var(--n)*-.113s)}
+/* Stagger the motion, keeping it quiet and readable. */
+.vc-sound[data-state="playing"] .vc-wave-bar:nth-child(3n){animation-duration:.76s}
+.vc-sound[data-state="playing"] .vc-wave-bar:nth-child(3n+1){animation-duration:1.08s}
+.vc-sound[data-state="playing"] .vc-wave-bar:nth-child(3n+2){animation-duration:1.34s}
+.vc-sound[data-state="playing"] .vc-wave-bar{animation-name:vc-wave-drift;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate;animation-delay:calc(var(--n)*-.113s)}
+@keyframes vc-wave-drift{0%{transform:scaleY(.32)}40%{transform:scaleY(.92)}70%{transform:scaleY(.58)}100%{transform:scaleY(1)}}
+.vc-wave-slash{display:none;stroke-width:2.6;paint-order:stroke}
+.vc-sound[data-state="muted"],.vc-sound[data-state="blocked"],.vc-sound[data-state="error"]{color:#aeb1bc;border-color:#aeb1bc55}
+.vc-sound[data-state="muted"] .vc-wave-bar,.vc-sound[data-state="blocked"] .vc-wave-bar,.vc-sound[data-state="error"] .vc-wave-bar{opacity:.37;transform:scaleY(.48)}
+.vc-sound[data-state="muted"] .vc-wave-slash,.vc-sound[data-state="blocked"] .vc-wave-slash,.vc-sound[data-state="error"] .vc-wave-slash{display:block}
+.vc-sound[data-theme="abyss"]{color:#d4a0e9;border-color:#b478d46b;background:linear-gradient(145deg,#291b38ef,#111323e8)}
+.vc-sound[data-theme="abyss"][data-state="muted"],.vc-sound[data-theme="abyss"][data-state="blocked"]{color:#aeb1bc}
+.gates>.vc-sound{position:absolute;top:20px;left:20px;z-index:8}
+@media(max-width:1120px){.tools{gap:4px}.tools .vc-sound{width:54px;min-width:54px}.tools .vc-sound .vc-wave{width:38px}}
+@media(max-width:420px){.mast{gap:8px;padding-inline:10px}.brand{gap:6px}.tools{gap:2px}.tools .vc-sound{width:48px;min-width:48px;padding:5px}.tools .vc-sound .vc-wave{width:35px}.gates>.vc-sound{top:14px;left:14px}}
+@media(prefers-reduced-motion:reduce){.vc-sound .vc-wave-bar{animation:none!important;transform:scaleY(.8)}}
+.still .vc-sound .vc-wave-bar{animation:none!important;transform:scaleY(.8)}
