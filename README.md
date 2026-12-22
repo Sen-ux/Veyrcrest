@@ -39,7 +39,7 @@ Keyboard reaches every control. `/` opens search. Still mode in the footer turns
 
 - Supplied by the creator: the academy panorama and all 39 character portraits. The dusk and night academy scenes are relit versions of that panorama.
 - Made for this site as 3D renderings: the world map, region scenes, academy halls, gates, crests, sigils and map cities. Treat these as proposed designs until approved. The four department crests follow the supplied emblem sheet.
-- Not included: pictures of the nine named armaments, which the creator is making. The site shows their names and descriptions until then.
+- Supplied by the creator: illustrations of all nine named armaments, linked in `js/data.js` from `assets/arms/`. Original uploads are also retained at the repository root.
 - The map's compass directions follow established lore. Coastlines, rivers, borders and exact positions are artistic.
 
 ## Fonts
