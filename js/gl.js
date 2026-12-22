@@ -101,8 +101,9 @@ async function parallax(canvas, base, first) {
   const highRes = maxTex >= 3840 && Math.max(canvas.clientWidth, innerWidth) * (devicePixelRatio || 1) >= 1500;
   const need = async m => {
     if (tex[m]) return tex[m];
-    const standard = `${base}academy-${m}.webp`;
-    const src = highRes ? await image(`${base}academy-${m}-4k.webp`).catch(() => image(standard)) : await image(standard);
+    const stem = m === "dusk" ? "academy-dusk-aligned" : `academy-${m}`;
+    const standard = `${base}${stem}.webp`;
+    const src = highRes ? await image(`${base}${stem}-4k.webp`).catch(() => image(standard)) : await image(standard);
     return (tex[m] = texture(gl, src));
   };
   let D; try { [D] = await Promise.all([image(`${base}academy-depth.webp`).then(i => texture(gl, i)), need(first)]); } catch { return null; }
@@ -131,7 +132,8 @@ async function parallax(canvas, base, first) {
   addEventListener("pointermove", move, { passive: true });
   new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(canvas);
   stop = run(step); canvas.classList.add("ready");
-  return { async mode(m) { if (!modes.includes(m) || m === to) return; await need(m); from = to; to = m; mix = 0; } };
+  let modeRequest = 0;
+  return { async mode(m) { if (!modes.includes(m)) return; const request = ++modeRequest; if (m === to) return; try { await need(m); } catch { if (request === modeRequest && canvas.isConnected) canvas.classList.remove("ready"); return; } if (request !== modeRequest || !canvas.isConnected) return; canvas.classList.add("ready"); from = to; to = m; mix = 0; } };
 }
 
 /* ----------------------------------------------------------------- atlas */
